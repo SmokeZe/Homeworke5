@@ -17,6 +17,7 @@ public class Main {
         String message;
 
         if (clientDeviceYear < 2015) {
+            // Устройство старше 2015 года
             if (clientOSName.equals("iOS")) {
                 message = "Установите облегченную версию приложения для iOS по ссылке.";
             } else if (clientOSName.equals("Android")) {
@@ -25,6 +26,7 @@ public class Main {
                 message = "Неизвестная операционная система.";
             }
         } else {
+            // Устройство 2015 года и новее
             if (clientOSName.equals("iOS")) {
                 message = "Установите версию приложения для iOS по ссылке.";
             } else if (clientOSName.equals("Android")) {
