@@ -11,7 +11,7 @@ public class Main {
         } else {
             System.out.println("Неизвестная операционная система.");
         }
-        // Задача 2:
+        // Задача 2
         int clientDeviceYear = 2015;
         String clientOSName = "Android";
         String message;
