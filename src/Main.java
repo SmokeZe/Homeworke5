@@ -16,42 +16,38 @@ public class Main {
         String clientOSName = "Android";
         String message;
 
-        if (clientDeviceYear < 2015) {
-            // Устройство старше 2015 года
-            if (clientOSName.equals("iOS")) {
-                message = "Установите облегченную версию приложения для iOS по ссылке.";
-            } else if (clientOSName.equals("Android")) {
-                message = "Установите облегченную версию приложения для Android по ссылке.";
+        if (clientOSName.equals("iOS")) {
+            if (clientDeviceYear < 2015) {
+                message = "Установите облегчённую версию приложения для iOS по ссылке.";
             } else {
-                message = "Неизвестная операционная система.";
+                message = "Установите версию приложения для iOS по ссылке.";
+            }
+        } else if (clientOSName.equals("Android")) {
+            if (clientDeviceYear < 2015) {
+                message = "Установите облегчённую версию приложения для Android по ссылке.";
+            } else {
+                message = "Установите версию приложения для Android по ссылке.";
             }
         } else {
-            // Устройство 2015 года и новее
-            if (clientOSName.equals("iOS")) {
-                message = "Установите версию приложения для iOS по ссылке.";
-            } else if (clientOSName.equals("Android")) {
-                message = "Установите версию приложения для Android по ссылке.";
-            } else {
-                message = "Неизвестная операционная система.";
-            }
+            message = "Неизвестная операционная система.";
         }
 
         System.out.println(message);
         // Задача 3:
         int year = 2021;
-        if (year > 1584) {
-            if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
-                System.out.println(year + " год является високосным.");
-            } else {
-                System.out.println(year + " год не является високосным.");
-            }
-        } else {
+
+        if (year <= 1584) {
             System.out.println("Год должен быть больше 1584.");
+        } else if ((year % 4 == 0 & year % 100 != 0) || (year % 400 == 0)) {
+            System.out.println(year + " год является високосным.");
+        } else {
+            System.out.println(year + " год не является високосным.");
         }
 
         // Задача 4:
         int deliveryDistance = 95;
-        int deliveryDays;
+        int deliveryDays = 0;
+        boolean possible = true;
 
         if (deliveryDistance <= 20) {
             deliveryDays = 1;
@@ -60,11 +56,13 @@ public class Main {
         } else if (deliveryDistance <= 100) {
             deliveryDays = 3;
         } else {
-            System.out.println("Доставка невозможна.");
-            return;
+            System.out.println("Доставка невозможна :(");
+            possible = false;
         }
 
-        System.out.println("Потребуется дней: " + deliveryDays);
+        if (possible) {
+            System.out.println("Потребуется дней: " + deliveryDays);
+        }
 
         // Задача 5:
         int monthNumber = 12;
